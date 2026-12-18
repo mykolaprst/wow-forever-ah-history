@@ -56,6 +56,9 @@ def http_json(url, token=None, data=None, auth=None, timeout=120):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
+            if e.code in (400, 401, 403):
+                body = e.read()[:300].decode("utf-8", "replace")
+                raise RuntimeError(f"HTTP {e.code} from {url.split('?')[0]}: {body}") from None
             if attempt == 2:
                 raise
         except Exception:
@@ -66,11 +69,16 @@ def http_json(url, token=None, data=None, auth=None, timeout=120):
 
 def get_token():
     import base64
-    cid = os.environ["BLIZZARD_CLIENT_ID"]
-    sec = os.environ["BLIZZARD_CLIENT_SECRET"]
+    cid = os.environ["BLIZZARD_CLIENT_ID"].strip()
+    sec = os.environ["BLIZZARD_CLIENT_SECRET"].strip()
+    print(f"client id length {len(cid)}, secret length {len(sec)}")
     auth = base64.b64encode(f"{cid}:{sec}".encode()).decode()
     body = urllib.parse.urlencode({"grant_type": "client_credentials"}).encode()
-    return http_json("https://oauth.battle.net/token", data=body, auth=auth)["access_token"]
+    try:
+        return http_json("https://oauth.battle.net/token", data=body, auth=auth)["access_token"]
+    except RuntimeError as e:
+        print(f"global token endpoint failed: {e}", file=sys.stderr)
+        return http_json(f"https://{REGION}.battle.net/oauth/token", data=body, auth=auth)["access_token"]
 
 
 def pct(sorted_vals, p):
