@@ -36,7 +36,7 @@ DATA_DIR = os.environ.get("DATA_DIR", "data")
 API = f"https://{REGION}.api.blizzard.com"
 NS_DYN = f"dynamic-forever-{REGION}"
 NS_STATIC = f"static-forever-{REGION}"
-NAMES_PER_RUN = 150
+NAMES_PER_RUN = int(os.environ.get("NAMES_PER_RUN", "40"))
 
 
 def http_json(url, token=None, data=None, auth=None, timeout=120):
@@ -137,7 +137,8 @@ def fill_names(token, item_ids):
     if os.path.exists(path):
         with open(path) as f:
             names = json.load(f)
-    missing = [i for i in sorted(item_ids) if str(i) not in names][:NAMES_PER_RUN]
+    # item_ids: list ordered by importance (most auctions first)
+    missing = [i for i in item_ids if str(i) not in names][:NAMES_PER_RUN]
     for iid in missing:
         js = http_json(f"{API}/data/wow/item/{iid}?namespace={NS_STATIC}&locale=en_GB", token=token, timeout=30)
         names[str(iid)] = (js or {}).get("name") or ""
@@ -159,21 +160,25 @@ def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     now = datetime.now(timezone.utc)
     token = get_token()
-    all_ids = set()
+    t0 = time.time()
+    all_ids = {}
     failed = False
     for house in HOUSES:
         try:
             rows, n = collect_house(token, house)
             write_snapshot(house, now, rows)
-            all_ids.update(r[0] for r in rows)
+            for r in rows:
+                all_ids[r[0]] = max(all_ids.get(r[0], 0), r[5])
             log_run(now, house, len(rows), n, "ok")
-            print(f"house {house}: {len(rows)} items, {n} auctions")
+            print(f"house {house}: {len(rows)} items, {n} auctions, {time.time() - t0:.0f}s")
         except Exception as e:  # keep other houses going
             failed = True
             log_run(now, house, 0, 0, f"error: {type(e).__name__}")
             print(f"house {house}: error {e}", file=sys.stderr)
     try:
-        fill_names(token, all_ids)
+        t1 = time.time()
+        fill_names(token, sorted(all_ids, key=lambda i: -all_ids[i]))
+        print(f"names: {time.time() - t1:.0f}s")
     except Exception as e:
         print(f"names: {e}", file=sys.stderr)
     return 1 if failed and not all_ids else 0
