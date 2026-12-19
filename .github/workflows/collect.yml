@@ -2,7 +2,7 @@ name: Collect auction prices
 
 on:
   schedule:
-    - cron: "23 * * * *"   # every hour at :23 (Blizzard refreshes about hourly)
+    - cron: "27 * * * *"   # every hour at :23 (Blizzard refreshes about hourly)
   workflow_dispatch: {}
 
 permissions:
