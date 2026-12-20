@@ -7,7 +7,8 @@ Usage:
 Holdings file (JSON):
   {"items": [{"id": 248822, "qty": 11, "cost": 8400, "lot": 3}, ...]}
   qty: units to post (the addon never posts more than the bags hold),
-  cost: what one unit cost you, copper (the floor never goes under its no-loss price),
+  cost: what one unit cost you, copper (the floor never goes under its no-loss price);
+        leave it out for farmed goods (floor = 90 % of the 48-hour P30),
   lot: units per auction.
 
 Per item two steps (T records):
@@ -60,16 +61,21 @@ def build(cfg, house, char=None, now=None):
     recs = ["AP1P", str(now), char_hex(char), "-", str(CUT_BP)]
     table = []
     for x in items:
-        i, qty, cost, lot = int(x["id"]), int(x["qty"]), int(x["cost"]), int(x.get("lot", 1))
-        floor = no_loss(cost)
-        p70 = percentile(list(two[i].values()), 70) or cost
+        i, qty, lot = int(x["id"]), int(x["qty"]), int(x.get("lot", 1))
+        cost = x.get("cost")
+        vals = list(two[i].values())
+        if not vals:
+            continue  # no recent prices: not posted rather than guessed
+        # farmed (no cost): never under 90 % of the 48-hour P30
+        floor = no_loss(int(cost)) if cost is not None else int(0.9 * percentile(vals, 30))
+        p70 = percentile(vals, 70)
         p90 = percentile(list(two[i].values()), 90) or p70
         mid = int(max(p70, floor * 1.05))
         hi = int(max(p90, mid * 1.10))
         wall = max(lot * 4, 10)
         c = cur.get(i)
         recs += [f"I,{i},hist",
-                 f"S,{lot},{qty},{cost},{DEPOSIT},{wall}",
+                 f"S,{lot},{qty},{cost if cost is not None else '-'},{DEPOSIT},{wall}",
                  f"T,mid,{mid},-,{floor},{hi}",
                  f"T,hi,{hi},30,{floor},{int(hi * 1.1)}"]
         table.append({"name": names.get(str(i)) or f"#{i}", "qty": qty, "cost": cost,
@@ -94,7 +100,7 @@ def main():
              "|---|---:|---:|---:|---:|---:|---:|"]
     gross = 0
     for r in table:
-        lines.append(f"| {r['name']} | {r['qty']} | {gold(r['cost'])} | {gold(r['floor'])} | {gold(r['mid'])} "
+        lines.append(f"| {r['name']} | {r['qty']} | {gold(r['cost']) if r['cost'] is not None else 'фарм'} | {gold(r['floor'])} | {gold(r['mid'])} "
                      f"| {gold(r['hi'])} | {gold(r['now'])} |")
         gross += r["qty"] * (0.7 * r["mid"] + 0.3 * r["hi"])
     lines += ["", f"Якщо все продасться за планом: ~{gold(int(gross * (10000 - CUT_BP) / 10000))} після комісії."]
