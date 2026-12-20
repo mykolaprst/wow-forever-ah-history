@@ -18,5 +18,6 @@
 - `data/hourly/<house>/YYYY/MM/DD/HH.csv.gz`: `item_id,min,p25,median,qty,auctions`
 - `data/items.json`: назви товарів (заповнюються поступово, до 150 нових за запуск)
 - `data/runs.csv`: журнал запусків
+- `data/external/umbral/`: історія з 10.11.2026 від [Umbral Market](https://umbralmarket.com/forever) (Data by Umbral Market), див. README там
 
 Розклад GitHub може запізнюватися на кілька хвилин, інколи пропускати годину.

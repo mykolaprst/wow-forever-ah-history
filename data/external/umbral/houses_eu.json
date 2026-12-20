@@ -1,0 +1,153 @@
+{
+ "region": "eu",
+ "default_set": "B",
+ "confirmed": false,
+ "sets": [
+  {
+   "set": "A",
+   "ruleset": "pvp",
+   "label": "PvP",
+   "confirmed": false,
+   "empty": false,
+   "houses": {
+    "alliance": 110,
+    "horde": 113,
+    "neutral": 116
+   },
+   "listings": {
+    "alliance": 266608,
+    "horde": 276018,
+    "neutral": 41078
+   },
+   "n_items": {
+    "alliance": 7492,
+    "horde": 7392,
+    "neutral": 4429
+   },
+   "updated": 1797742800,
+   "scanned": {
+    "alliance": 1797742949,
+    "horde": 1797742950,
+    "neutral": 1797742943
+   }
+  },
+  {
+   "set": "B",
+   "ruleset": "normal",
+   "label": "PvE",
+   "confirmed": false,
+   "empty": false,
+   "houses": {
+    "alliance": 111,
+    "horde": 114,
+    "neutral": 117
+   },
+   "listings": {
+    "alliance": 278093,
+    "horde": 261906,
+    "neutral": 47480
+   },
+   "n_items": {
+    "alliance": 7497,
+    "horde": 7283,
+    "neutral": 4897
+   },
+   "updated": 1797742800,
+   "scanned": {
+    "alliance": 1797742951,
+    "horde": 1797742949,
+    "neutral": 1797742944
+   }
+  },
+  {
+   "set": "C",
+   "ruleset": null,
+   "label": "Reserved",
+   "confirmed": false,
+   "empty": true,
+   "houses": {
+    "alliance": 112,
+    "horde": 115,
+    "neutral": 118
+   },
+   "listings": {
+    "alliance": 0,
+    "horde": 0,
+    "neutral": 0
+   },
+   "n_items": {
+    "alliance": 0,
+    "horde": 0,
+    "neutral": 0
+   },
+   "updated": 1797742800,
+   "scanned": {
+    "alliance": 1797742942,
+    "horde": 1797742942,
+    "neutral": 1797742942
+   }
+  },
+  {
+   "set": "D",
+   "ruleset": "rp",
+   "label": "Roleplay",
+   "confirmed": false,
+   "empty": false,
+   "houses": {
+    "alliance": 119,
+    "horde": 120,
+    "neutral": 121
+   },
+   "listings": {
+    "alliance": 46285,
+    "horde": 27802,
+    "neutral": 1865
+   },
+   "n_items": {
+    "alliance": 5441,
+    "horde": 4289,
+    "neutral": 685
+   },
+   "updated": 1797742800,
+   "scanned": {
+    "alliance": 1797742944,
+    "horde": 1797742943,
+    "neutral": 1797742942
+   }
+  },
+  {
+   "set": "E",
+   "ruleset": "rppvp",
+   "label": "Roleplay PvP",
+   "confirmed": false,
+   "empty": false,
+   "houses": {
+    "alliance": 123,
+    "horde": 124,
+    "neutral": 125
+   },
+   "listings": {
+    "alliance": 33681,
+    "horde": 33899,
+    "neutral": 1631
+   },
+   "n_items": {
+    "alliance": 4716,
+    "horde": 4588,
+    "neutral": 601
+   },
+   "updated": 1797742800,
+   "scanned": {
+    "alliance": 1797742943,
+    "horde": 1797742943,
+    "neutral": 1797742942
+   }
+  }
+ ],
+ "updated": 1797742800,
+ "scanned": 1797742951,
+ "credit": "Data by Umbral Market",
+ "home": "https://umbralmarket.com/forever",
+ "attribution": "Required: wherever these prices are shown, show a visible link \"Data by Umbral Market\" to https://umbralmarket.com/forever (HTML: <a href=\"https://umbralmarket.com/forever\">Data by Umbral Market</a>). Free to use on that condition.",
+ "terms": "https://umbralmarket.com/forever/developers#terms"
+}
