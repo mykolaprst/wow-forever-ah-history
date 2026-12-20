@@ -1,0 +1,15 @@
+{
+  "_note": "Нічні ящики: купувати 23:00-01:00 за серверним часом (CET), продавати 11:00-18:00. Стеля = 40-й процентиль ціни в нічному вікні за 7 днів, але не вище за ціну продажу мінус 5% комісії і 10% запасу. Див. reports/patterns_111.md",
+  "lookback_days": 7,
+  "percentile": 40,
+  "item_share": 35,
+  "items": [
+    {"id": 248711, "name": "Waylaid Crate: Artisan Fabrics", "want": 20, "max_gold": 1.5, "sell_gold": 1.85},
+    {"id": 248710, "name": "Waylaid Crate: Expert Parts", "want": 25, "max_gold": 0.36, "sell_gold": 0.59},
+    {"id": 248706, "name": "Waylaid Crate: Journeyman Ingots", "want": 20, "max_gold": 0.13, "sell_gold": 0.22},
+    {"id": 248704, "name": "Waylaid Crate: Apprentice Parts", "want": 15, "max_gold": 0.205, "sell_gold": 0.24},
+    {"id": 248684, "name": "Waylaid Crate: Apprentice Textiles", "want": 10, "max_gold": 0.15, "sell_gold": 0.195},
+    {"id": 248707, "name": "Waylaid Crate: Journeyman Parts", "want": 5, "max_gold": 0.49, "sell_gold": 0.68},
+    {"id": 248703, "name": "Waylaid Crate: Apprentice Ingots", "want": 5, "max_gold": 0.23, "sell_gold": 0.31}
+  ]
+}

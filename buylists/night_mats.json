@@ -1,0 +1,14 @@
+{
+  "_note": "Нічні матеріали: купувати 00:00-05:00 CET, продавати 08:00-20:00 (час продажу в кожного свій, див. звіт). Стеля = P40 нічної ціни за 7 днів з запасом 10% після комісії. Див. reports/patterns_111.md",
+  "lookback_days": 7,
+  "percentile": 40,
+  "item_share": 30,
+  "items": [
+    {"id": 7080, "name": "Essence of Water", "want": 60, "max_gold": 3.2, "sell_gold": 3.8},
+    {"id": 14227, "name": "Ironweb Spider Silk", "want": 100, "max_gold": 0.73, "sell_gold": 0.88},
+    {"id": 12820, "name": "Winterfall Firewater", "want": 80, "max_gold": 0.79, "sell_gold": 1.0},
+    {"id": 20520, "name": "Dark Rune", "want": 50, "max_gold": 1.25, "sell_gold": 1.52},
+    {"id": 15416, "name": "Black Dragonscale", "want": 60, "max_gold": 0.195, "sell_gold": 0.33},
+    {"id": 12808, "name": "Essence of Undeath", "want": 30, "max_gold": 0.29, "sell_gold": 0.4}
+  ]
+}
