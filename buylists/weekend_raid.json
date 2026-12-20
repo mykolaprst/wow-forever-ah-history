@@ -1,0 +1,15 @@
+{
+  "_note": "Тижневі: купувати в суботу-неділю, продавати вівторок-четвер (ліміт рейдів скидається в середу 05:00 CET). Сигнал слабкий (5 тижнів), фласки після патчу 17.12 (вдвічі більше трав) на новому, нижчому рівні: беремо малу пробну кількість. Див. reports/patterns_111.md",
+  "lookback_days": 7,
+  "percentile": 20,
+  "item_share": 25,
+  "items": [
+    {"id": 13510, "name": "Flask of the Titans", "want": 3, "max_gold": 17.4, "sell_gold": 19.5},
+    {"id": 13511, "name": "Flask of Distilled Wisdom", "want": 3, "max_gold": 17.8, "sell_gold": 20.0},
+    {"id": 13512, "name": "Flask of Supreme Power", "want": 3, "max_gold": 17.2, "sell_gold": 19.5},
+    {"id": 7080, "name": "Essence of Water", "want": 40, "max_gold": 3.3, "sell_gold": 3.8},
+    {"id": 12431, "name": "Winterfall E'ko", "want": 30, "max_gold": 0.75, "sell_gold": 1.0},
+    {"id": 248710, "name": "Waylaid Crate: Expert Parts", "want": 30, "max_gold": 0.4, "sell_gold": 0.55},
+    {"id": 248711, "name": "Waylaid Crate: Artisan Fabrics", "want": 20, "max_gold": 1.45, "sell_gold": 1.8}
+  ]
+}

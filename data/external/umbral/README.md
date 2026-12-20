@@ -11,7 +11,8 @@
 | Файл | Колонки | Що всередині |
 |---|---|---|
 | `daily_111.csv.gz` | `date,item_id,min,market,median,qty` | щодня, 5 880 предметів, 10.11–20.12.2026 |
-| `hourly_111.csv.gz` | `ts_utc,item_id,min,market,median,qty` | щогодини, 300 найактивніших предметів, 13.12–20.12.2026 |
+| `hourly_111.csv.gz` | `ts_utc,item_id,min,market,median,qty` | щогодини, 300 найактивніших + 233 предмети з найбільшим оборотом (додано 20.12 з /history/{id}?period=7d), 13.12–20.12.2026 |
+| `items_111.csv.gz` | `id,bkey,name,minp,mkt,med,qty,n,sold_per_day,sale_rate,avg_sale` | знімок /items 20.12: назви й оцінка продажів на добу |
 | `raw/history_111.json.gz`, `houses_eu.json` | | сирі відповіді API |
 
 Ціни в мідяках за одиницю (перевірено: `min` для Flask of Supreme Power 20.12 збігається
