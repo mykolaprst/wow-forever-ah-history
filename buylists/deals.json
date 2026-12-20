@@ -1,5 +1,5 @@
 {
-  "lookback_days": 7,
+  "lookback_days": 2,
   "percentile": 20,
   "item_share": 30,
   "items": [
