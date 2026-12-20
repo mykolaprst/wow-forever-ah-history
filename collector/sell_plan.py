@@ -12,8 +12,9 @@ Holdings file (JSON):
 
 Per item two steps (T records):
   mid: the higher of the 48-hour P70 of hourly min prices and 5 % over no-loss,
-       ceiling at the 7-day P80; most lots go here
-  hi:  the 7-day P80 (at least 10 % over mid), 30 % of the lots
+       ceiling at the hi price; most lots go here
+  hi:  the 48-hour P90 (at least 10 % over mid), 30 % of the lots
+Only the last 48 hours set prices: the 17.12 patch halved herb prices, so older weeks mislead.
 The addon spreads a step's lots ±1 % around its price and moves them 1c under a wall
 (a price level with wall_units units) within 3 %, never under the floor.
 Wire format: S,lot_size,max_units,held_avg_cost,deposit_per_unit,wall_units and
@@ -62,9 +63,9 @@ def build(cfg, house, char=None, now=None):
         i, qty, cost, lot = int(x["id"]), int(x["qty"]), int(x["cost"]), int(x.get("lot", 1))
         floor = no_loss(cost)
         p70 = percentile(list(two[i].values()), 70) or cost
-        p80w = percentile(list(week[i].values()), 80) or p70
+        p90 = percentile(list(two[i].values()), 90) or p70
         mid = int(max(p70, floor * 1.05))
-        hi = int(max(p80w, mid * 1.10))
+        hi = int(max(p90, mid * 1.10))
         wall = max(lot * 4, 10)
         c = cur.get(i)
         recs += [f"I,{i},hist",
