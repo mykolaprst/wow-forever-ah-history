@@ -6,7 +6,6 @@
   "items": [
     {"id": 7080, "name": "Essence of Water", "want": 60, "max_gold": 3.2, "sell_gold": 3.8},
     {"id": 14227, "name": "Ironweb Spider Silk", "want": 100, "max_gold": 0.73, "sell_gold": 0.88},
-    {"id": 248821, "name": "Demonsage", "want": 100, "max_gold": 1.36, "sell_gold": 1.9},
     {"id": 12820, "name": "Winterfall Firewater", "want": 80, "max_gold": 0.79, "sell_gold": 1.0},
     {"id": 20520, "name": "Dark Rune", "want": 50, "max_gold": 1.25, "sell_gold": 1.52},
     {"id": 15416, "name": "Black Dragonscale", "want": 60, "max_gold": 0.195, "sell_gold": 0.33},
