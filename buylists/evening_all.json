@@ -1,0 +1,73 @@
+{
+ "_note": "Один план на залишок 14g (ліміт в аддоні 14g) + продаж Parts із сумки, 21.12.",
+ "lookback_days": 2,
+ "percentile": 100,
+ "item_share": 35,
+ "items": [
+  {
+   "id": 248711,
+   "want": 3,
+   "max_gold": 1.51,
+   "sell_gold": 1.75
+  },
+  {
+   "id": 13463,
+   "want": 10,
+   "max_gold": 0.325,
+   "sell_gold": 0.37
+  },
+  {
+   "id": 248686,
+   "want": 8,
+   "max_gold": 0.352,
+   "sell_gold": 0.4
+  },
+  {
+   "id": 7909,
+   "want": 20,
+   "max_gold": 0.112,
+   "sell_gold": 0.128
+  },
+  {
+   "id": 248710,
+   "want": 8,
+   "max_gold": 0.41,
+   "sell_gold": 0.48
+  },
+  {
+   "id": 248706,
+   "want": 10,
+   "max_gold": 0.155,
+   "sell_gold": 0.19
+  },
+  {
+   "id": 248703,
+   "want": 6,
+   "max_gold": 0.21,
+   "sell_gold": 0.27
+  }
+ ],
+ "sell_only": [
+  {
+   "id": 248707,
+   "sell": {
+    "lot": 1,
+    "qty": 5,
+    "cost": 5859,
+    "floor": 6169,
+    "mid": 7090,
+    "hi": 7790
+   }
+  },
+  {
+   "id": 248704,
+   "sell": {
+    "lot": 1,
+    "qty": 5,
+    "floor": 2000,
+    "mid": 2240,
+    "hi": 2490
+   }
+  }
+ ]
+}
