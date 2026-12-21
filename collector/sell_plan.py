@@ -70,10 +70,13 @@ def build(cfg, house, char=None, now=None):
         floor = no_loss(int(cost)) if cost is not None else int(0.9 * percentile(vals, 30))
         p70 = percentile(vals, 70)
         p90 = percentile(list(two[i].values()), 90) or p70
+        c = cur.get(i)
+        now_min = int(c["min"]) if c else None
         mid = int(max(p70, floor * 1.05))
+        if now_min and now_min - 1 > mid:
+            mid = now_min - 1  # the market is above its 48-hour level: just under it
         hi = int(max(p90, mid * 1.10))
         wall = max(lot * 4, 10)
-        c = cur.get(i)
         recs += [f"I,{i},hist",
                  f"S,{lot},{qty},{cost if cost is not None else '-'},{DEPOSIT},{wall}",
                  f"T,mid,{mid},-,{floor},{hi}",
