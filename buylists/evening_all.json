@@ -1,50 +1,105 @@
 {
- "_note": "Один план на залишок 14g (ліміт в аддоні 14g) + продаж Parts із сумки, 21.12.",
+ "_note": "Повний список з більшими кількостями на залишок 14g (ліміт 14g, до 50% на товар), 21.12. Порядок: за маржею.",
  "lookback_days": 2,
  "percentile": 100,
- "item_share": 35,
+ "item_share": 50,
  "items": [
   {
-   "id": 248711,
-   "want": 3,
-   "max_gold": 1.51,
-   "sell_gold": 1.75
-  },
-  {
-   "id": 13463,
-   "want": 10,
-   "max_gold": 0.325,
-   "sell_gold": 0.37
-  },
-  {
-   "id": 248686,
-   "want": 8,
-   "max_gold": 0.352,
-   "sell_gold": 0.4
-  },
-  {
-   "id": 7909,
-   "want": 20,
-   "max_gold": 0.112,
-   "sell_gold": 0.128
-  },
-  {
-   "id": 248710,
-   "want": 8,
-   "max_gold": 0.41,
-   "sell_gold": 0.48
+   "id": 248703,
+   "want": 33,
+   "max_gold": 0.21,
+   "sell_gold": 0.27
   },
   {
    "id": 248706,
-   "want": 10,
+   "want": 45,
    "max_gold": 0.155,
    "sell_gold": 0.19
   },
   {
-   "id": 248703,
-   "want": 6,
-   "max_gold": 0.21,
-   "sell_gold": 0.27
+   "id": 248704,
+   "want": 37,
+   "max_gold": 0.185,
+   "sell_gold": 0.22,
+   "sell": {
+    "lot": 1,
+    "qty": 5,
+    "floor": 2000,
+    "mid": 2240,
+    "hi": 2490
+   }
+  },
+  {
+   "id": 248682,
+   "want": 36,
+   "max_gold": 0.19,
+   "sell_gold": 0.225
+  },
+  {
+   "id": 20424,
+   "want": 27,
+   "max_gold": 0.255,
+   "sell_gold": 0.3
+  },
+  {
+   "id": 248688,
+   "want": 35,
+   "max_gold": 0.2,
+   "sell_gold": 0.235
+  },
+  {
+   "id": 248710,
+   "want": 17,
+   "max_gold": 0.41,
+   "sell_gold": 0.48
+  },
+  {
+   "id": 248711,
+   "want": 4,
+   "max_gold": 1.51,
+   "sell_gold": 1.75
+  },
+  {
+   "id": 248690,
+   "want": 19,
+   "max_gold": 0.365,
+   "sell_gold": 0.42
+  },
+  {
+   "id": 7077,
+   "want": 9,
+   "max_gold": 0.74,
+   "sell_gold": 0.85
+  },
+  {
+   "id": 9260,
+   "want": 70,
+   "max_gold": 0.096,
+   "sell_gold": 0.11
+  },
+  {
+   "id": 13463,
+   "want": 20,
+   "max_gold": 0.325,
+   "sell_gold": 0.37
+  },
+  {
+   "id": 7909,
+   "want": 40,
+   "max_gold": 0.112,
+   "sell_gold": 0.128
+  },
+  {
+   "id": 248686,
+   "want": 19,
+   "max_gold": 0.352,
+   "sell_gold": 0.4
+  },
+  {
+   "id": 248705,
+   "want": 9,
+   "max_gold": 0.71,
+   "sell_gold": 0.8
   }
  ],
  "sell_only": [
@@ -57,16 +112,6 @@
     "floor": 6169,
     "mid": 7090,
     "hi": 7790
-   }
-  },
-  {
-   "id": 248704,
-   "sell": {
-    "lot": 1,
-    "qty": 5,
-    "floor": 2000,
-    "mid": 2240,
-    "hi": 2490
    }
   }
  ]
