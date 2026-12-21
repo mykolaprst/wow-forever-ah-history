@@ -50,6 +50,21 @@ def adler32(s):
     return f"{b:04x}{a:04x}"
 
 
+ACK_FILE = os.environ.get("ACK_FILE", "ack.txt")
+
+
+def ack_record():
+    """K record from ack.txt ("<epoch> <last seq>" of the last report taken): the addon then
+    stops reporting those journal entries and drops them a week later. Every plan must carry
+    it, or the entries come back."""
+    try:
+        with open(ACK_FILE) as f:
+            epoch, seq = f.read().split()[:2]
+    except (OSError, ValueError):
+        return None
+    return f"K,{epoch},{int(seq)},-"
+
+
 def char_hex(name):
     return name.encode("utf-8").hex() if name else "-"
 
@@ -136,6 +151,9 @@ def build(cfg, house, char=None, now=None):
         names = {}
 
     recs = ["AP1P", str(now), char_hex(char), "-", str(CUT_BP)]
+    k = ack_record()
+    if k:
+        recs.append(k)
     share = cfg.get("item_share")
     if share:
         recs.append(f"Q,{int(share)}")

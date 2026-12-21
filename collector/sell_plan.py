@@ -29,7 +29,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from buy_plan import CUT_BP, adler32, char_hex, gold, latest, load_history, percentile  # noqa: E402
+from buy_plan import CUT_BP, ack_record, adler32, char_hex, gold, latest, load_history, percentile  # noqa: E402
 
 DEPOSIT = 1  # copper per unit since the 17 Nov change
 
@@ -59,6 +59,9 @@ def build(cfg, house, char=None, now=None):
         names = {}
 
     recs = ["AP1P", str(now), char_hex(char), "-", str(CUT_BP)]
+    k = ack_record()
+    if k:
+        recs.append(k)
     table = []
     for x in items:
         i, qty, lot = int(x["id"]), int(x["qty"]), int(x.get("lot", 1))
