@@ -28,10 +28,15 @@ jobs:
           REGION: eu
           HOUSES: ${{ vars.HOUSES || '111' }}
         run: python3 collector/collect.py
+      - name: Buy lists for AuctionPlan
+        run: |
+          for f in buylists/*.json; do
+            python3 collector/buy_plan.py "$f" --out "plans/$(basename "$f" .json).txt" > /dev/null
+          done
       - name: Commit snapshot
         run: |
           git config user.name "ah-history-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data
+          git add data plans
           git diff --cached --quiet || git commit -m "snapshot $(date -u +%Y-%m-%dT%H:00Z)"
           git pull --rebase --quiet && git push --quiet
