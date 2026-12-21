@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Buy-list text for the AuctionPlan addon, priced against our price history.
 
-Buy only: every item gets a B record (ceiling, want); no S/T sell records, so the
-addon's "post" view has nothing to do with this plan. The addon itself only buys
+Every item gets a B record (ceiling, want). S/T sell records appear only for items with
+a "sell" block, and for "sell_only" items that are already in the bags. The addon itself only buys
 units at or under the ceiling, one key press per purchase, within the limit you
 type in its tab.
 
@@ -134,6 +134,19 @@ def gold(c):
     return f"{c / 10000:.4f}".rstrip("0").rstrip(".") + "g"
 
 
+def sell_records(x):
+    """S/T records for an item with a "sell" block (prices in copper, set by hand):
+    {"lot": 1, "qty": 5, "cost": 5859, "floor": 6169, "mid": 7090, "hi": 7790}.
+    The addon never posts more than the bags hold. See sell_plan.py for the format."""
+    s = x.get("sell")
+    if not s:
+        return []
+    lot, cost = int(s.get("lot", 1)), s.get("cost")
+    return [f"S,{lot},{int(s['qty'])},{'-' if cost is None else int(cost)},1,{max(lot * 4, 10)}",
+            f"T,mid,{s['mid']},-,{s['floor']},{s['hi']}",
+            f"T,hi,{s['hi']},30,{s['floor']},{int(s['hi'] * 1.1)}"]
+
+
 def build(cfg, house, char=None, now=None):
     now = now or int(time.time())
     days = int(cfg.get("lookback_days", 7))
@@ -179,6 +192,12 @@ def build(cfg, house, char=None, now=None):
             continue  # no history: left out rather than guessed
         recs.append(f"I,{i},{SOURCE}")
         recs.append(f"B,{row['ceiling']},{want}")
+        recs += sell_records(x)
+    bought = {r["id"] for r in table if r["ceiling"] is not None}
+    for x in cfg.get("sell_only", []):
+        if int(x["id"]) not in bought:
+            recs.append(f"I,{int(x['id'])},{SOURCE}")
+            recs += sell_records(x)
     body = ";".join(recs)
     return body + ";#" + adler32(body), table, cur_hour
 

@@ -4,17 +4,97 @@
  "percentile": 100,
  "item_share": 20,
  "items": [
-  {"id": 248711, "want": 5, "max_gold": 1.45, "sell_gold": 1.75},
-  {"id": 248710, "want": 18, "max_gold": 0.41, "sell_gold": 0.48},
-  {"id": 7077, "want": 10, "max_gold": 0.74, "sell_gold": 0.85},
-  {"id": 248690, "want": 10, "max_gold": 0.365, "sell_gold": 0.42},
-  {"id": 248705, "want": 5, "max_gold": 0.71, "sell_gold": 0.80},
-  {"id": 248706, "want": 20, "max_gold": 0.155, "sell_gold": 0.19},
-  {"id": 248688, "want": 15, "max_gold": 0.20, "sell_gold": 0.235},
-  {"id": 248704, "want": 15, "max_gold": 0.185, "sell_gold": 0.22},
-  {"id": 248703, "want": 12, "max_gold": 0.21, "sell_gold": 0.27},
-  {"id": 248682, "want": 12, "max_gold": 0.19, "sell_gold": 0.225},
-  {"id": 20424, "want": 10, "max_gold": 0.255, "sell_gold": 0.30},
-  {"id": 9260, "want": 20, "max_gold": 0.096, "sell_gold": 0.11}
+  {
+   "id": 248711,
+   "want": 5,
+   "max_gold": 1.45,
+   "sell_gold": 1.75
+  },
+  {
+   "id": 248710,
+   "want": 18,
+   "max_gold": 0.41,
+   "sell_gold": 0.48
+  },
+  {
+   "id": 7077,
+   "want": 10,
+   "max_gold": 0.74,
+   "sell_gold": 0.85
+  },
+  {
+   "id": 248690,
+   "want": 10,
+   "max_gold": 0.365,
+   "sell_gold": 0.42
+  },
+  {
+   "id": 248705,
+   "want": 5,
+   "max_gold": 0.71,
+   "sell_gold": 0.8
+  },
+  {
+   "id": 248706,
+   "want": 20,
+   "max_gold": 0.155,
+   "sell_gold": 0.19
+  },
+  {
+   "id": 248688,
+   "want": 15,
+   "max_gold": 0.2,
+   "sell_gold": 0.235
+  },
+  {
+   "id": 248704,
+   "want": 15,
+   "max_gold": 0.185,
+   "sell_gold": 0.22,
+   "sell": {
+    "lot": 1,
+    "qty": 5,
+    "floor": 2000,
+    "mid": 2240,
+    "hi": 2490
+   }
+  },
+  {
+   "id": 248703,
+   "want": 12,
+   "max_gold": 0.21,
+   "sell_gold": 0.27
+  },
+  {
+   "id": 248682,
+   "want": 12,
+   "max_gold": 0.19,
+   "sell_gold": 0.225
+  },
+  {
+   "id": 20424,
+   "want": 10,
+   "max_gold": 0.255,
+   "sell_gold": 0.3
+  },
+  {
+   "id": 9260,
+   "want": 20,
+   "max_gold": 0.096,
+   "sell_gold": 0.11
+  }
+ ],
+ "sell_only": [
+  {
+   "id": 248707,
+   "sell": {
+    "lot": 1,
+    "qty": 5,
+    "cost": 5859,
+    "floor": 6169,
+    "mid": 7090,
+    "hi": 7790
+   }
+  }
  ]
 }
