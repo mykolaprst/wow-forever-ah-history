@@ -1,0 +1,12 @@
+{
+ "_note": "Доповнення до evening_48g на 14g, 21.12. Вставляти після основного плану.",
+ "lookback_days": 2,
+ "percentile": 100,
+ "item_share": 35,
+ "items": [
+  {"id": 248711, "want": 3, "max_gold": 1.51, "sell_gold": 1.75},
+  {"id": 13463, "want": 10, "max_gold": 0.325, "sell_gold": 0.37},
+  {"id": 248686, "want": 8, "max_gold": 0.352, "sell_gold": 0.40},
+  {"id": 7909, "want": 20, "max_gold": 0.112, "sell_gold": 0.128}
+ ]
+}
