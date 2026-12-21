@@ -9,7 +9,8 @@ Holdings file (JSON):
   qty: units to post (the addon never posts more than the bags hold),
   cost: what one unit cost you, copper (the floor never goes under its no-loss price);
         leave it out for farmed goods (floor = 90 % of the 48-hour P30),
-  lot: units per auction.
+  lot: units per auction,
+  mid, hi: optional step prices set by hand, copper (they replace the ones below).
 
 Per item two steps (T records):
   mid: the higher of the 48-hour P70 of hourly min prices and 5 % over no-loss,
@@ -79,6 +80,9 @@ def build(cfg, house, char=None, now=None):
         if now_min and now_min - 1 > mid:
             mid = now_min - 1  # the market is above its 48-hour level: just under it
         hi = int(max(p90, mid * 1.10))
+        if x.get("mid"):  # prices set by hand win, never under no-loss
+            mid = max(int(x["mid"]), floor)
+            hi = max(int(x.get("hi", mid * 1.10)), mid)
         wall = max(lot * 4, 10)
         recs += [f"I,{i},hist",
                  f"S,{lot},{qty},{cost if cost is not None else '-'},{DEPOSIT},{wall}",
