@@ -1,0 +1,20 @@
+{
+ "_note": "Вечір 21.12, бюджет 48g. Стеля = ціна, за якої продаж по sell_gold лишає плюс після 5% комісії. Продаж 22.12, 11:00-18:00 CET.",
+ "lookback_days": 2,
+ "percentile": 100,
+ "item_share": 20,
+ "items": [
+  {"id": 248711, "want": 5, "max_gold": 1.45, "sell_gold": 1.75},
+  {"id": 248710, "want": 18, "max_gold": 0.41, "sell_gold": 0.48},
+  {"id": 7077, "want": 10, "max_gold": 0.74, "sell_gold": 0.85},
+  {"id": 248690, "want": 10, "max_gold": 0.365, "sell_gold": 0.42},
+  {"id": 248705, "want": 5, "max_gold": 0.71, "sell_gold": 0.80},
+  {"id": 248706, "want": 20, "max_gold": 0.155, "sell_gold": 0.19},
+  {"id": 248688, "want": 15, "max_gold": 0.20, "sell_gold": 0.235},
+  {"id": 248704, "want": 15, "max_gold": 0.185, "sell_gold": 0.22},
+  {"id": 248703, "want": 12, "max_gold": 0.21, "sell_gold": 0.27},
+  {"id": 248682, "want": 12, "max_gold": 0.19, "sell_gold": 0.225},
+  {"id": 20424, "want": 10, "max_gold": 0.255, "sell_gold": 0.30},
+  {"id": 9260, "want": 20, "max_gold": 0.096, "sell_gold": 0.11}
+ ]
+}
