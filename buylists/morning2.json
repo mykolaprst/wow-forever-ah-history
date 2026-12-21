@@ -1,0 +1,11 @@
+{
+  "lookback_days": 2,
+  "percentile": 20,
+  "item_share": 30,
+  "items": [
+    {"id": 12434, "want": 20},
+    {"id": 20424, "want": 20},
+    {"id": 2775, "want": 40},
+    {"id": 4611, "want": 10}
+  ]
+}
