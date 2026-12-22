@@ -1,0 +1,399 @@
+{
+ "_note": "Докупівля ніч 22-23.12, 23:40: 13 нових товарів + половина кількості з night_22dec; відкладене не чіпаємо | v3: аддон рахує вже куплене після seq 887 у want, тому want = перший план + половина",
+ "lookback_days": 4,
+ "percentile": 100,
+ "item_share": 50,
+ "items": [
+  {
+   "id": 5373,
+   "want": 8,
+   "max_gold": 0.255,
+   "sell_gold": 0.315,
+   "sell": {
+    "lot": 8,
+    "qty": 8,
+    "cost": 2550,
+    "floor": 2686,
+    "mid": 3150,
+    "hi": 3465
+   }
+  },
+  {
+   "id": 10647,
+   "want": 6,
+   "max_gold": 0.25,
+   "sell_gold": 0.32,
+   "sell": {
+    "lot": 6,
+    "qty": 6,
+    "cost": 2500,
+    "floor": 2633,
+    "mid": 3200,
+    "hi": 3520
+   }
+  },
+  {
+   "id": 4480,
+   "want": 40,
+   "max_gold": 0.029,
+   "sell_gold": 0.037,
+   "sell": {
+    "lot": 20,
+    "qty": 40,
+    "cost": 290,
+    "floor": 307,
+    "mid": 370,
+    "hi": 407
+   }
+  },
+  {
+   "id": 3391,
+   "want": 60,
+   "max_gold": 0.0225,
+   "sell_gold": 0.029,
+   "sell": {
+    "lot": 20,
+    "qty": 60,
+    "cost": 225,
+    "floor": 238,
+    "mid": 290,
+    "hi": 319
+   }
+  },
+  {
+   "id": 249427,
+   "want": 60,
+   "max_gold": 0.027,
+   "sell_gold": 0.033,
+   "sell": {
+    "lot": 20,
+    "qty": 60,
+    "cost": 270,
+    "floor": 286,
+    "mid": 330,
+    "hi": 363
+   }
+  },
+  {
+   "id": 249274,
+   "want": 40,
+   "max_gold": 0.034,
+   "sell_gold": 0.041,
+   "sell": {
+    "lot": 20,
+    "qty": 40,
+    "cost": 340,
+    "floor": 359,
+    "mid": 410,
+    "hi": 451
+   }
+  },
+  {
+   "id": 250942,
+   "want": 3,
+   "max_gold": 0.75,
+   "sell_gold": 0.9,
+   "sell": {
+    "lot": 3,
+    "qty": 3,
+    "cost": 7500,
+    "floor": 7896,
+    "mid": 9000,
+    "hi": 9900
+   }
+  },
+  {
+   "id": 2459,
+   "want": 40,
+   "max_gold": 0.042,
+   "sell_gold": 0.0495,
+   "sell": {
+    "lot": 20,
+    "qty": 40,
+    "cost": 420,
+    "floor": 444,
+    "mid": 495,
+    "hi": 544
+   }
+  },
+  {
+   "id": 251525,
+   "want": 25,
+   "max_gold": 0.0845,
+   "sell_gold": 0.1,
+   "sell": {
+    "lot": 20,
+    "qty": 25,
+    "cost": 845,
+    "floor": 891,
+    "mid": 1000,
+    "hi": 1100
+   }
+  },
+  {
+   "id": 11022,
+   "want": 40,
+   "max_gold": 0.0425,
+   "sell_gold": 0.049,
+   "sell": {
+    "lot": 20,
+    "qty": 40,
+    "cost": 425,
+    "floor": 449,
+    "mid": 490,
+    "hi": 539
+   }
+  },
+  {
+   "id": 15415,
+   "want": 25,
+   "max_gold": 0.069,
+   "sell_gold": 0.079,
+   "sell": {
+    "lot": 20,
+    "qty": 25,
+    "cost": 690,
+    "floor": 728,
+    "mid": 790,
+    "hi": 869
+   }
+  },
+  {
+   "id": 4338,
+   "want": 40,
+   "max_gold": 0.0415,
+   "sell_gold": 0.0475,
+   "sell": {
+    "lot": 20,
+    "qty": 40,
+    "cost": 415,
+    "floor": 438,
+    "mid": 475,
+    "hi": 522
+   }
+  },
+  {
+   "id": 14227,
+   "want": 5,
+   "max_gold": 0.83,
+   "sell_gold": 0.95,
+   "sell": {
+    "lot": 5,
+    "qty": 5,
+    "cost": 8300,
+    "floor": 8738,
+    "mid": 9500,
+    "hi": 10450
+   }
+  },
+  {
+   "id": 8170,
+   "want": 45,
+   "max_gold": 0.085,
+   "sell_gold": 0.115,
+   "sell": {
+    "lot": 10,
+    "qty": 45,
+    "cost": 850,
+    "floor": 896,
+    "mid": 1150,
+    "hi": 1265
+   }
+  },
+  {
+   "id": 9260,
+   "want": 45,
+   "max_gold": 0.075,
+   "sell_gold": 0.098,
+   "sell": {
+    "lot": 10,
+    "qty": 45,
+    "cost": 750,
+    "floor": 791,
+    "mid": 980,
+    "hi": 1078
+   }
+  },
+  {
+   "id": 248706,
+   "want": 45,
+   "max_gold": 0.155,
+   "sell_gold": 0.19,
+   "sell": {
+    "lot": 10,
+    "qty": 55,
+    "cost": 1550,
+    "floor": 1633,
+    "mid": 1900,
+    "hi": 2090
+   }
+  },
+  {
+   "id": 248682,
+   "want": 22,
+   "max_gold": 0.205,
+   "sell_gold": 0.245,
+   "sell": {
+    "lot": 10,
+    "qty": 22,
+    "cost": 2050,
+    "floor": 2159,
+    "mid": 2450,
+    "hi": 2695
+   }
+  },
+  {
+   "id": 7909,
+   "want": 45,
+   "max_gold": 0.108,
+   "sell_gold": 0.129,
+   "sell": {
+    "lot": 10,
+    "qty": 45,
+    "cost": 1080,
+    "floor": 1138,
+    "mid": 1290,
+    "hi": 1419
+   }
+  },
+  {
+   "id": 248708,
+   "want": 7,
+   "max_gold": 0.88,
+   "sell_gold": 1.05,
+   "sell": {
+    "lot": 5,
+    "qty": 7,
+    "cost": 8800,
+    "floor": 9265,
+    "mid": 10500,
+    "hi": 11550
+   }
+  },
+  {
+   "id": 248686,
+   "want": 18,
+   "max_gold": 0.345,
+   "sell_gold": 0.405,
+   "sell": {
+    "lot": 10,
+    "qty": 18,
+    "cost": 3450,
+    "floor": 3633,
+    "mid": 4050,
+    "hi": 4455
+   }
+  },
+  {
+   "id": 248703,
+   "want": 22,
+   "max_gold": 0.23,
+   "sell_gold": 0.27,
+   "sell": {
+    "lot": 10,
+    "qty": 22,
+    "cost": 2300,
+    "floor": 2423,
+    "mid": 2700,
+    "hi": 2970
+   }
+  },
+  {
+   "id": 248705,
+   "want": 9,
+   "max_gold": 0.7,
+   "sell_gold": 0.82,
+   "sell": {
+    "lot": 6,
+    "qty": 9,
+    "cost": 7000,
+    "floor": 7370,
+    "mid": 8200,
+    "hi": 9020
+   }
+  },
+  {
+   "id": 248702,
+   "want": 15,
+   "max_gold": 0.415,
+   "sell_gold": 0.485,
+   "sell": {
+    "lot": 10,
+    "qty": 15,
+    "cost": 4150,
+    "floor": 4370,
+    "mid": 4850,
+    "hi": 5335
+   }
+  },
+  {
+   "id": 6037,
+   "want": 18,
+   "max_gold": 0.215,
+   "sell_gold": 0.25,
+   "sell": {
+    "lot": 10,
+    "qty": 18,
+    "cost": 2150,
+    "floor": 2265,
+    "mid": 2500,
+    "hi": 2750
+   }
+  },
+  {
+   "id": 248710,
+   "want": 12,
+   "max_gold": 0.42,
+   "sell_gold": 0.485,
+   "sell": {
+    "lot": 10,
+    "qty": 15,
+    "cost": 4200,
+    "floor": 4423,
+    "mid": 4850,
+    "hi": 5335
+   }
+  },
+  {
+   "id": 248704,
+   "want": 30,
+   "max_gold": 0.2,
+   "sell_gold": 0.23,
+   "sell": {
+    "lot": 10,
+    "qty": 30,
+    "cost": 2000,
+    "floor": 2107,
+    "mid": 2300,
+    "hi": 2530
+   }
+  },
+  {
+   "id": 7077,
+   "want": 6,
+   "max_gold": 0.795,
+   "sell_gold": 0.9,
+   "sell": {
+    "lot": 4,
+    "qty": 6,
+    "cost": 7950,
+    "floor": 8370,
+    "mid": 9000,
+    "hi": 9900
+   }
+  }
+ ],
+ "sell_only": [
+  {
+   "id": 248707,
+   "sell": {
+    "lot": 5,
+    "qty": 5,
+    "cost": 5859,
+    "floor": 6169,
+    "mid": 6170,
+    "hi": 6787
+   }
+  }
+ ]
+}
