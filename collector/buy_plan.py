@@ -21,6 +21,15 @@ List file (JSON):
     ]
   }
 
+Long-term buys (AuctionPlan 1.12.0 or newer; an older addon ignores them):
+  {"id": 13512, "want": 10, "hold": [{"units": 6, "days": 14, "target_gold": 24},
+                                     {"units": 4, "after": "2027-01-06", "target_gold": 26}]}
+  The first units bought go to these portions in order and are not posted before the date (Kyiv
+  midnight), nor under the target price; what is over "units" is for sale at once.
+  "holding": [{"id": 13512, "units": 6, "after": "2027-01-06", "target_gold": 24, "cost_gold": 18}]
+  at the top level sets what is already held of an item, replacing what the addon had for it
+  (units 0: nothing is held any more). Leave items out to keep them as they are in the addon.
+
 Wire format (AuctionPlan Core.lua, decode_plan):
   AP1P;<ts>;<char hex or ->;<money cap or ->;<cut bp>;[Q,<share>;]I,<id>,<src>;B,<ceiling>,<want>;...;#<adler32>
   ts is unix seconds: the addon stops buying 6 h after it, so make the plan right before use.
@@ -36,6 +45,7 @@ import os
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 DATA = os.environ.get("DATA_DIR", "data")
 SOURCE = "hist"     # the plan's per-item source word: [a-z0-9]{1,8}
@@ -149,6 +159,32 @@ def sell_records(x):
     return recs
 
 
+def hold_record(mode, h, now, cost=None):
+    """H,b|h,units,after,target,cost|-: b = units this plan buys, h = units already held."""
+    if h.get("after"):
+        after = int(datetime.strptime(h["after"], "%Y-%m-%d")
+                    .replace(tzinfo=ZoneInfo("Europe/Kyiv")).timestamp())
+    elif h.get("days") is not None:
+        after = now + int(h["days"]) * 86400
+    elif int(h["units"]) == 0:
+        after = now
+    else:
+        raise ValueError(f"hold without days or after: {h}")
+    target = int(round(float(h.get("target_gold", 0.0001)) * 10000))
+    if int(h["units"]) > 0 and "target_gold" not in h:
+        raise ValueError(f"hold without target_gold: {h}")
+    return f"H,{mode},{int(h['units'])},{after},{target},{'-' if cost is None else cost}"
+
+
+def holding_records(cfg, now):
+    out = {}
+    for h in cfg.get("holding", []):
+        c = h.get("cost_gold")
+        out.setdefault(int(h["id"]), []).append(
+            hold_record("h", h, now, None if c is None else int(round(float(c) * 10000))))
+    return out
+
+
 def build(cfg, house, char=None, now=None):
     now = now or int(time.time())
     days = int(cfg.get("lookback_days", 7))
@@ -173,6 +209,7 @@ def build(cfg, house, char=None, now=None):
     if share:
         recs.append(f"Q,{int(share)}")
     table = []
+    holding = holding_records(cfg, now)
     for x in items:
         i, want = int(x["id"]), int(x["want"])
         pts = list(hist[i].values())
@@ -195,11 +232,20 @@ def build(cfg, house, char=None, now=None):
         recs.append(f"I,{i},{SOURCE}")
         recs.append(f"B,{row['ceiling']},{want}")
         recs += sell_records(x)
+        recs += holding.pop(i, [])
+        for h in x.get("hold", []):
+            rec = hold_record("b", h, now)
+            if int(rec.split(",")[4]) * (10000 - CUT_BP) < row["ceiling"] * 10000:
+                raise ValueError(f"{name}: the target after the cut is under the ceiling")
+            recs.append(rec)
     bought = {r["id"] for r in table if r["ceiling"] is not None}
     for x in cfg.get("sell_only", []):
         if int(x["id"]) not in bought:
             recs.append(f"I,{int(x['id'])},{SOURCE}")
             recs += sell_records(x)
+            recs += holding.pop(int(x["id"]), [])
+    for i, hs in holding.items():
+        recs += [f"I,{i},{SOURCE}"] + hs
     body = ";".join(recs)
     return body + ";#" + adler32(body), table, cur_hour
 
