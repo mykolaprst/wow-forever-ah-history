@@ -1,0 +1,78 @@
+{
+ "_note": "Денні знижки 22.12 11:00: купівля нижче звичайної ціни + продаж одразу; ~10g",
+ "lookback_days": 2,
+ "percentile": 100,
+ "item_share": 40,
+ "items": [
+  {
+   "id": 13443,
+   "want": 10,
+   "max_gold": 0.315,
+   "sell_gold": 0.367,
+   "sell": {
+    "lot": 10,
+    "qty": 10,
+    "cost": 3150,
+    "mid": 3670,
+    "floor": 3317,
+    "hi": 4037
+   }
+  },
+  {
+   "id": 12431,
+   "want": 3,
+   "max_gold": 0.83,
+   "sell_gold": 0.977,
+   "sell": {
+    "lot": 3,
+    "qty": 3,
+    "cost": 8300,
+    "mid": 9770,
+    "floor": 8738,
+    "hi": 10747
+   }
+  },
+  {
+   "id": 4655,
+   "want": 15,
+   "max_gold": 0.11,
+   "sell_gold": 0.149,
+   "sell": {
+    "lot": 15,
+    "qty": 15,
+    "cost": 1100,
+    "mid": 1490,
+    "floor": 1159,
+    "hi": 1639
+   }
+  },
+  {
+   "id": 250342,
+   "want": 30,
+   "max_gold": 0.055,
+   "sell_gold": 0.075,
+   "sell": {
+    "lot": 30,
+    "qty": 30,
+    "cost": 550,
+    "mid": 750,
+    "floor": 580,
+    "hi": 825
+   }
+  },
+  {
+   "id": 3730,
+   "want": 40,
+   "max_gold": 0.03,
+   "sell_gold": 0.0354,
+   "sell": {
+    "lot": 40,
+    "qty": 40,
+    "cost": 300,
+    "mid": 354,
+    "floor": 317,
+    "hi": 389
+   }
+  }
+ ]
+}
