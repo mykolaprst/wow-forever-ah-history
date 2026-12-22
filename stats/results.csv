@@ -22,3 +22,19 @@ date,kind,item_id,name,qty,gross_c,net_c,cost_c,profit_c
 2026-12-22,farm,2775,Silver Ore,1,800,760,0,760
 2026-12-22,farm,2776,Gold Ore,2,2684,2549,0,2549
 2026-12-22,farm,262889,Sealed Expert's Writ,1,178,169,0,169
+2026-12-22,trade,20424,Sandworm Meat,5,14500,13775,12245,1530
+2026-12-22,trade,248690,Waylaid Crate: Earthly Expert Herbs,5,22690,21555,15375,6180
+2026-12-22,trade,248706,Waylaid Crate: Journeyman Ingots,23,43318,41152,34477,6675
+2026-12-22,trade,10559,Mithril Tube,10,24954,23706,23170,536
+2026-12-22,trade,9260,Volatile Rum,10,10345,9827,8990,837
+2026-12-22,trade,17708,Elixir of Frost Power,10,25450,24177,21230,2947
+2026-12-22,trade,7077,Heart of Fire,10,84940,80693,69500,11193
+2026-12-22,trade,248704,Waylaid Crate: Apprentice Parts,34,78246,74333,52360,21973
+2026-12-22,trade,12434,Chillwind E'ko,5,6495,6170,5990,180
+2026-12-22,trade,248682,Waylaid Crate: Apprentice Herbs,5,12490,11865,9015,2850
+2026-12-22,farm,1711,Scroll of Stamina II,2,478,454,0,454
+2026-12-22,farm,3404,Buzzard Wing,4,1436,1364,0,1364
+2026-12-22,farm,12203,Red Wolf Meat,6,2346,2228,0,2228
+2026-12-22,farm,2750,Green Hills Page 26,1,395,375,0,375
+2026-12-22,farm,1288,Large Venom Sac,2,420,399,0,399
+2026-12-22,farm,863,Gloom Reaper of Defense,1,8963,8514,0,8514
