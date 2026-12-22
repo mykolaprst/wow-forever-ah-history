@@ -1,0 +1,23 @@
+date,kind,item_id,name,qty,gross_c,net_c,cost_c,profit_c
+2026-12-21,trade,,summary: morning report,,,,,38000
+2026-12-21,trade,,"summary: 23:32 report, older lots",,,,,29000
+2026-12-22,trade,,"summary: 09:54 report, evening buys",,,223500,181501,42000
+2026-12-22,trade,20424,Sandworm Meat,10,26050,24747,24490,257
+2026-12-22,trade,9260,Volatile Rum,10,9755,9267,8990,277
+2026-12-22,trade,248686,Waylaid Crate: Journeyman Herbs,8,32496,30871,25584,5287
+2026-12-22,trade,7909,Aquamarine,20,32350,30732,21980,8752
+2026-12-22,trade,4611,Blue Pearl,10,26500,25175,25000,175
+2026-12-22,farm,7912,Solid Stone,2,308,292,0,292
+2026-12-22,farm,4306,Silk Cloth,20,4000,3800,0,3800
+2026-12-22,farm,2771,Tin Ore,5,1185,1125,0,1125
+2026-12-22,farm,2744,Green Hills Page 20,1,393,373,0,373
+2026-12-22,farm,2749,Green Hills Page 25,1,393,373,0,373
+2026-12-22,farm,2742,Green Hills Page 18,1,396,376,0,376
+2026-12-22,farm,2728,Green Hills Page 4,1,397,377,0,377
+2026-12-22,farm,2730,Green Hills Page 6,1,399,379,0,379
+2026-12-22,farm,2633,Jungle Remedy,10,4080,3876,0,3876
+2026-12-22,farm,2289,Scroll of Strength II,1,470,446,0,446
+2026-12-22,farm,4338,Mageweave Cloth,1,470,446,0,446
+2026-12-22,farm,12202,Tiger Meat,1,698,663,0,663
+2026-12-22,farm,2775,Silver Ore,1,800,760,0,760
+2026-12-22,farm,2776,Gold Ore,2,2684,2549,0,2549
