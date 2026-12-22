@@ -9,10 +9,12 @@ Holdings file (JSON):
   qty: units to post (the addon never posts more than the bags hold),
   cost: what one unit cost you, copper (the floor never goes under its no-loss price);
         leave it out for farmed goods (floor = 90 % of the 48-hour P30),
-  lot: units per auction,
+  lot: units per auction (default: all of them, up to 10 in one lot),
+  steps: 1 (default) = one price per item, 2 = split 70/30 between mid and hi,
   mid, hi: optional step prices set by hand, copper (they replace the ones below).
 
-Per item two steps (T records):
+Mykola wants the spread across items, not across prices of one item (22.12.2026), so an
+item gets one step (mid) unless the file says "steps": 2. The steps (T records):
   mid: the higher of the 48-hour P70 of hourly min prices and 5 % over no-loss,
        ceiling at the hi price; most lots go here
   hi:  the 48-hour P90 (at least 10 % over mid), 30 % of the lots
@@ -65,7 +67,7 @@ def build(cfg, house, char=None, now=None):
         recs.append(k)
     table = []
     for x in items:
-        i, qty, lot = int(x["id"]), int(x["qty"]), int(x.get("lot", 1))
+        i, qty, lot = int(x["id"]), int(x["qty"]), int(x.get("lot") or min(int(x["qty"]), 10))
         cost = x.get("cost")
         vals = list(two[i].values())
         if not vals:
@@ -86,10 +88,12 @@ def build(cfg, house, char=None, now=None):
         wall = max(lot * 4, 10)
         recs += [f"I,{i},hist",
                  f"S,{lot},{qty},{cost if cost is not None else '-'},{DEPOSIT},{wall}",
-                 f"T,mid,{mid},-,{floor},{hi}",
-                 f"T,hi,{hi},30,{floor},{int(hi * 1.1)}"]
+                 f"T,mid,{mid},-,{floor},{hi}"]
+        two_steps = int(x.get("steps", cfg.get("steps", 1))) == 2
+        if two_steps:
+            recs.append(f"T,hi,{hi},30,{floor},{int(hi * 1.1)}")
         table.append({"name": names.get(str(i)) or f"#{i}", "qty": qty, "cost": cost,
-                      "floor": floor, "mid": mid, "hi": hi,
+                      "floor": floor, "mid": mid, "hi": hi if two_steps else None,
                       "now": int(c["min"]) if c else None})
     body = ";".join(recs)
     return body + ";#" + adler32(body), table, cur_hour
@@ -106,13 +110,13 @@ def main():
         cfg = json.load(f)
     plan, table, cur_hour = build(cfg, a.house, a.char)
     lines = [f"Ціни: дім {a.house}, знімок {cur_hour} UTC.", "",
-             "| Предмет | Штук | Купив по | Не нижче | Основна ціна (70%) | Висока (30%) | Зараз мін |",
+             "| Предмет | Штук | Купив по | Не нижче | Ціна | Висока (30%) | Зараз мін |",
              "|---|---:|---:|---:|---:|---:|---:|"]
     gross = 0
     for r in table:
         lines.append(f"| {r['name']} | {r['qty']} | {gold(r['cost']) if r['cost'] is not None else 'фарм'} | {gold(r['floor'])} | {gold(r['mid'])} "
                      f"| {gold(r['hi'])} | {gold(r['now'])} |")
-        gross += r["qty"] * (0.7 * r["mid"] + 0.3 * r["hi"])
+        gross += r["qty"] * (r["mid"] if r["hi"] is None else 0.7 * r["mid"] + 0.3 * r["hi"])
     lines += ["", f"Якщо все продасться за планом: ~{gold(int(gross * (10000 - CUT_BP) / 10000))} після комісії."]
     if a.out:
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)

@@ -141,10 +141,12 @@ def sell_records(x):
     s = x.get("sell")
     if not s:
         return []
-    lot, cost = int(s.get("lot", 1)), s.get("cost")
-    return [f"S,{lot},{int(s['qty'])},{'-' if cost is None else int(cost)},1,{max(lot * 4, 10)}",
-            f"T,mid,{s['mid']},-,{s['floor']},{s['hi']}",
-            f"T,hi,{s['hi']},30,{s['floor']},{int(s['hi'] * 1.1)}"]
+    lot, cost = int(s.get("lot") or min(int(s["qty"]), 10)), s.get("cost")
+    recs = [f"S,{lot},{int(s['qty'])},{'-' if cost is None else int(cost)},1,{max(lot * 4, 10)}",
+            f"T,mid,{s['mid']},-,{s['floor']},{s['hi']}"]
+    if int(s.get("steps", 1)) == 2:  # one price per item unless asked otherwise
+        recs.append(f"T,hi,{s['hi']},30,{s['floor']},{int(s['hi'] * 1.1)}")
+    return recs
 
 
 def build(cfg, house, char=None, now=None):
