@@ -1,0 +1,106 @@
+{
+ "_note": "Ранок 23.12, 09:40: невелика закупка, основна ввечері",
+ "lookback_days": 4,
+ "percentile": 100,
+ "item_share": 50,
+ "items": [
+  {
+   "id": 3369,
+   "want": 50,
+   "max_gold": 0.05,
+   "sell_gold": 0.061,
+   "sell": {
+    "lot": 20,
+    "qty": 50,
+    "cost": 500,
+    "floor": 528,
+    "mid": 610,
+    "hi": 671
+   }
+  },
+  {
+   "id": 3824,
+   "want": 12,
+   "max_gold": 0.195,
+   "sell_gold": 0.235,
+   "sell": {
+    "lot": 12,
+    "qty": 12,
+    "cost": 1950,
+    "floor": 2054,
+    "mid": 2350,
+    "hi": 2585
+   }
+  },
+  {
+   "id": 251524,
+   "want": 30,
+   "max_gold": 0.07,
+   "sell_gold": 0.085,
+   "sell": {
+    "lot": 20,
+    "qty": 30,
+    "cost": 700,
+    "floor": 738,
+    "mid": 850,
+    "hi": 935
+   }
+  },
+  {
+   "id": 11128,
+   "want": 8,
+   "max_gold": 0.22,
+   "sell_gold": 0.265,
+   "sell": {
+    "lot": 8,
+    "qty": 8,
+    "cost": 2200,
+    "floor": 2317,
+    "mid": 2650,
+    "hi": 2915
+   }
+  },
+  {
+   "id": 11134,
+   "want": 25,
+   "max_gold": 0.078,
+   "sell_gold": 0.092,
+   "sell": {
+    "lot": 20,
+    "qty": 25,
+    "cost": 780,
+    "floor": 823,
+    "mid": 920,
+    "hi": 1012
+   }
+  },
+  {
+   "id": 2457,
+   "want": 40,
+   "max_gold": 0.0336,
+   "sell_gold": 0.039,
+   "sell": {
+    "lot": 20,
+    "qty": 40,
+    "cost": 336,
+    "floor": 355,
+    "mid": 390,
+    "hi": 429
+   }
+  },
+  {
+   "id": 248704,
+   "want": 15,
+   "max_gold": 0.2,
+   "sell_gold": 0.23,
+   "sell": {
+    "lot": 15,
+    "qty": 15,
+    "cost": 2000,
+    "floor": 2107,
+    "mid": 2300,
+    "hi": 2530
+   }
+  }
+ ]
+}
