@@ -6,4 +6,4 @@ kept apart so that free items do not make the trading look better than it is.
 Rows named `summary` come from earlier reports where only the rounded total was kept.
 Add rows from each new report (sold `O` lines and `JM ... s`), never counting a lot twice:
 a sold `O` line comes back later as a `JM` mail.
-Counted so far: the report up to journal seq 1049, including its sold `O` lines.
+Counted so far: the report up to journal seq 1083, including its sold `O` lines.
