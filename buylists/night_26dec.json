@@ -1,0 +1,176 @@
+{
+ "_note": "Ніч 26.12, 01:55; журнал недоступний, тому ack=1300 (усе старе враховане)",
+ "lookback_days": 4,
+ "percentile": 100,
+ "item_share": 50,
+ "items": [
+  {
+   "id": 248686,
+   "want": 12,
+   "max_gold": 0.32,
+   "sell_gold": 0.389,
+   "sell": {
+    "lot": 12,
+    "qty": 12,
+    "cost": 3200,
+    "floor": 3370,
+    "mid": 3890,
+    "hi": 4279
+   }
+  },
+  {
+   "id": 248708,
+   "want": 5,
+   "max_gold": 0.84,
+   "sell_gold": 1.02,
+   "sell": {
+    "lot": 5,
+    "qty": 5,
+    "cost": 8400,
+    "floor": 8844,
+    "mid": 10200,
+    "hi": 11220
+   }
+  },
+  {
+   "id": 248710,
+   "want": 8,
+   "max_gold": 0.305,
+   "sell_gold": 0.38,
+   "sell": {
+    "lot": 8,
+    "qty": 8,
+    "cost": 3050,
+    "floor": 3212,
+    "mid": 3800,
+    "hi": 4180
+   }
+  },
+  {
+   "id": 248711,
+   "want": 3,
+   "max_gold": 1.5,
+   "sell_gold": 1.82,
+   "sell": {
+    "lot": 1,
+    "qty": 3,
+    "cost": 15000,
+    "floor": 15791,
+    "mid": 18200,
+    "hi": 20020
+   }
+  },
+  {
+   "id": 248690,
+   "want": 8,
+   "max_gold": 0.36,
+   "sell_gold": 0.437,
+   "sell": {
+    "lot": 8,
+    "qty": 8,
+    "cost": 3600,
+    "floor": 3791,
+    "mid": 4370,
+    "hi": 4807
+   }
+  },
+  {
+   "id": 248707,
+   "want": 8,
+   "max_gold": 0.354,
+   "sell_gold": 0.43,
+   "sell": {
+    "lot": 8,
+    "qty": 8,
+    "cost": 3540,
+    "floor": 3728,
+    "mid": 4300,
+    "hi": 4730
+   }
+  },
+  {
+   "id": 248706,
+   "want": 15,
+   "max_gold": 0.155,
+   "sell_gold": 0.188,
+   "sell": {
+    "lot": 15,
+    "qty": 15,
+    "cost": 1550,
+    "floor": 1633,
+    "mid": 1880,
+    "hi": 2068
+   }
+  },
+  {
+   "id": 7077,
+   "want": 4,
+   "max_gold": 0.805,
+   "sell_gold": 0.98,
+   "sell": {
+    "lot": 4,
+    "qty": 4,
+    "cost": 8050,
+    "floor": 8475,
+    "mid": 9800,
+    "hi": 10780
+   }
+  },
+  {
+   "id": 7909,
+   "want": 20,
+   "max_gold": 0.129,
+   "sell_gold": 0.158,
+   "sell": {
+    "lot": 20,
+    "qty": 20,
+    "cost": 1290,
+    "floor": 1359,
+    "mid": 1580,
+    "hi": 1738
+   }
+  },
+  {
+   "id": 6037,
+   "want": 10,
+   "max_gold": 0.201,
+   "sell_gold": 0.245,
+   "sell": {
+    "lot": 10,
+    "qty": 10,
+    "cost": 2010,
+    "floor": 2117,
+    "mid": 2450,
+    "hi": 2695
+   }
+  },
+  {
+   "id": 14227,
+   "want": 3,
+   "max_gold": 0.8,
+   "sell_gold": 0.97,
+   "sell": {
+    "lot": 3,
+    "qty": 3,
+    "cost": 8000,
+    "floor": 8423,
+    "mid": 9700,
+    "hi": 10670
+   }
+  },
+  {
+   "id": 248705,
+   "want": 4,
+   "max_gold": 0.615,
+   "sell_gold": 0.75,
+   "sell": {
+    "lot": 4,
+    "qty": 4,
+    "cost": 6150,
+    "floor": 6475,
+    "mid": 7500,
+    "hi": 8250
+   }
+  }
+ ]
+}
