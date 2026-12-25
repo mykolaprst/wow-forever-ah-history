@@ -72,3 +72,13 @@ date,kind,item_id,name,qty,gross_c,net_c,cost_c,profit_c
 2026-12-24,trade,248703,Waylaid Crate: Apprentice Ingots,22,52580,49951,40827,9124
 2026-12-24,trade,251525,Savory Whimsyfin Delight,1,1221,1159,835,324
 2026-12-24,trade,3727,Hot Lion Chops,25,7125,6768,16150,-9382
+2026-12-25,trade,248688,Waylaid Crate: Journeyman Textiles,35,85750,81462,68255,13207
+2026-12-25,trade,7068,Elemental Fire,40,68000,64600,55157,9443
+2026-12-25,trade,248705,Waylaid Crate: Journeyman Fabrics,8,70296,66781,57160,9621
+2026-12-25,trade,248704,Waylaid Crate: Apprentice Parts,15,33915,32219,28255,3964
+2026-12-25,trade,248703,Waylaid Crate: Apprentice Ingots,30,71400,67830,56416,11414
+2026-12-25,trade,249427,Pristine Leather,60,28800,27360,15840,11520
+2026-12-25,trade,2459,Swiftness Potion,40,15740,14953,14800,153
+2026-12-25,trade,3369,Grave Moss,50,22050,20948,22650,-1702
+2026-12-25,trade,11134,Lesser Mystic Essence,34,26928,25582,26520,-938
+2026-12-25,farm,4421,Scroll of Protection III,1,215,204,0,204
